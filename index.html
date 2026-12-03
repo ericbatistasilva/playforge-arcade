@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#090b16" />
+    <title>PlayForge Arcade — Describe a Game, Play It Instantly</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script defer src="https://cdn.jsdelivr.net/npm/@pollinations/ui@0.1.0-alpha.20/dist/connect.js"></script>
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <div>
+            <h1>PlayForge Arcade</h1>
+            <p id="subtitle">Describe your dream game &amp; play it in seconds</p>
+          </div>
+        </div>
+        <div class="top-actions">
+          <button id="lang-btn" type="button" class="pill-btn">🇺🇸 EN</button>
+          <polli-connect id="polli-connect-btn" budget="5" expiry="7" models="text"></polli-connect>
+        </div>
+      </header>
+
+      <div id="auth-banner" class="auth-banner disconnected">
+        <span id="auth-banner-text">Connect your Pollinations account at the top right to forge custom games.</span>
+      </div>
+
+      <main class="layout">
+        <!-- Left: Prompt & Remix Builder -->
+        <section class="panel builder-panel">
+          <label for="idea-input" class="label" data-i18n="describeLabel">Describe your dream game</label>
+          <textarea
+            id="idea-input"
+            rows="4"
+            placeholder="e.g., A neon cyber-cat jumping over laser drones on rooftops while collecting glowing fish..."
+          ></textarea>
+
+          <div class="presets">
+            <button type="button" class="preset-chip" data-preset="shooter">🚀 <span data-i18n="presetShooter">Neon Space Shooter</span></button>
+            <button type="button" class="preset-chip" data-preset="hopper">🐸 <span data-i18n="presetHopper">River Frog Hopper</span></button>
+            <button type="button" class="preset-chip" data-preset="breaker">🧱 <span data-i18n="presetBreaker">Synth Brick Breaker</span></button>
+            <button type="button" class="preset-chip" data-preset="dash">⚔️ <span data-i18n="presetDash">Dungeon Slime Dash</span></button>
+          </div>
+
+          <div class="vibe-row">
+            <span class="label" data-i18n="vibeLabel">Visual Vibe</span>
+            <div class="vibes">
+              <button type="button" class="vibe-chip active" data-vibe="Neon Arcade">Neon Arcade</button>
+              <button type="button" class="vibe-chip" data-vibe="Pixel Retro">Pixel Retro</button>
+              <button type="button" class="vibe-chip" data-vibe="Cozy Pastel">Cozy Pastel</button>
+              <button type="button" class="vibe-chip" data-vibe="Minimalist">Minimalist</button>
+            </div>
+          </div>
+
+          <button id="generate-btn" type="button" class="primary-btn">🕹️ <span data-i18n="forgeBtn">Forge Playable Game</span></button>
+
+          <!-- Remix Section -->
+          <div class="remix-box">
+            <label for="remix-input" class="label" data-i18n="remixLabel">Remix current game</label>
+            <div class="remix-row">
+              <input id="remix-input" type="text" placeholder="e.g., Add power-up shields and faster speed..." />
+              <button id="remix-btn" type="button" class="secondary-btn" data-i18n="remixBtn">Remix</button>
+            </div>
+          </div>
+
+          <!-- Saved Games -->
+          <div class="shelf">
+            <div class="shelf-head">
+              <span class="label" data-i18n="shelfLabel">Saved Games</span>
+              <button id="clear-shelf-btn" type="button" class="mini-btn">🗑️</button>
+            </div>
+            <div id="shelf-list" class="shelf-list"></div>
+          </div>
+        </section>
+
+        <!-- Right: Playable Stage -->
+        <section class="panel stage-panel">
+          <div class="stage-bar">
+            <div class="stage-title-wrap">
+              <strong id="game-title">Meteor Dodge (Starter Demo)</strong>
+              <span id="model-pill" class="model-pill">openai/gpt-6-luna</span>
+            </div>
+            <div class="stage-actions">
+              <button id="reload-btn" type="button" class="mini-btn" title="Restart game">🔄</button>
+              <button id="download-btn" type="button" class="mini-btn" title="Download HTML">⬇️</button>
+              <button id="fullscreen-btn" type="button" class="mini-btn" title="Fullscreen">⛶</button>
+            </div>
+          </div>
+
+          <div class="iframe-shell">
+            <div id="loading-overlay" class="loading-overlay hidden">
+              <div class="spinner"></div>
+              <p id="loading-text">Forging your playable game...</p>
+            </div>
+            <iframe
+              id="game-frame"
+              title="Playable game stage"
+              sandbox="allow-scripts"
+            ></iframe>
+          </div>
+
+          <div id="status-bar" class="status-bar">
+            Click inside the stage to focus keyboard controls (Arrow keys / WASD / Space).
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <a href="https://pollinations.ai/?ref=badge" target="_blank" rel="noopener noreferrer">
+          <img
+            src="https://raw.githubusercontent.com/pollinations/pollinations/main/packages/ui/src/brand/badge-made-with.svg"
+            alt="Made with pollinations.ai"
+            height="24"
+          />
+        </a>
+        <span class="footer-note">
+          Built for Pollinations Quest #20021 · Powered by <a href="https://pollinations.ai" target="_blank" rel="noopener noreferrer">pollinations.ai</a>
+        </span>
+      </footer>
+    </div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
